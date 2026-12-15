@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.publishedAt.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<BaseLayout title={`${post.data.title} — Entre Fatos`} description={post.data.summary}>
+  <article class="article-page">
+    <div class="shell article-wrap">
+      <a class="back-link" href="/#artigos"><span aria-hidden="true">←</span> Voltar para os artigos</a>
+      <header class="article-header">
+        <span class="category-label">{post.data.category}</span>
+        <h1>{post.data.title}</h1>
+        <p class="article-deck">{post.data.summary}</p>
+        <div class="article-byline">
+          <span class="author-mark" aria-hidden="true">{post.data.author.slice(0, 1)}</span>
+          <span>Por <strong>{post.data.author}</strong></span>
+          <span class="meta-dot"></span>
+          <time datetime={post.data.publishedAt.toISOString()}>{date}</time>
+          <span class="meta-dot"></span>
+          <span>{post.data.readingTime}</span>
+        </div>
+      </header>
+      <div class="article-body">
+        <Content />
+        <aside class="article-note">Este conteúdo tem finalidade informativa e educativa. Para orientação sobre uma situação específica, procure uma profissional habilitada.</aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
