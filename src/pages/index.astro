@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
 
 const posts = (await getCollection('posts')).sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
 const featured = posts.find((post) => post.data.featured) ?? posts[0];
@@ -17,12 +18,12 @@ const formatDate = (date: Date) => date.toLocaleDateString('pt-BR', { day: '2-di
           <h1>O mundo explicado <em>entre fatos.</em></h1>
           <p class="hero-copy">Um espaço para descobrir o que existe por trás das leis, das notícias e das pequenas coisas do dia a dia. Informação clara, conversas abertas.</p>
           <div class="hero-actions">
-            <a class="button-primary" href="#artigos">Explore os artigos <span aria-hidden="true">↘</span></a>
-            <a class="text-link" href="/sobre">Conheça o projeto</a>
+            <a class="button-primary" href={withBase('/#artigos')}>Explore os artigos <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href={withBase('/sobre')}>Conheça o projeto</a>
           </div>
         </div>
         <div class="hero-art">
-          <img src="/editorial-art.svg" alt="Ilustração abstrata de uma balança da justiça diante de formas orgânicas e círculos" width="760" height="640" />
+          <img src={withBase('/editorial-art.svg')} alt="Ilustração abstrata de uma balança da justiça diante de formas orgânicas e círculos" width="760" height="640" />
           <span class="art-caption">Direito, cultura & cotidiano</span>
         </div>
       </div>
@@ -45,15 +46,15 @@ const formatDate = (date: Date) => date.toLocaleDateString('pt-BR', { day: '2-di
 
       {featured && (
         <article class="featured-card" data-category={featured.data.category}>
-          <a class="feature-image" href={`/artigos/${featured.id}`} aria-label={`Ler: ${featured.data.title}`}>
-            <img src="/editorial-art.svg" alt="" width="760" height="640" />
+          <a class="feature-image" href={withBase('/artigos/' + featured.id)} aria-label={`Ler: ${featured.data.title}`}>
+            <img src={withBase('/editorial-art.svg')} alt="" width="760" height="640" />
             <span class="feature-stamp">Em destaque</span>
           </a>
           <div class="feature-content">
             <div class="article-meta"><span class="category-label">{featured.data.category}</span><span class="meta-dot"></span><time datetime={featured.data.publishedAt.toISOString()}>{formatDate(featured.data.publishedAt)}</time></div>
-            <h3><a href={`/artigos/${featured.id}`}>{featured.data.title}</a></h3>
+            <h3><a href={withBase('/artigos/' + featured.id)}>{featured.data.title}</a></h3>
             <p>{featured.data.summary}</p>
-            <a class="read-link" href={`/artigos/${featured.id}`}>Leia o artigo <span aria-hidden="true">→</span></a>
+            <a class="read-link" href={withBase('/artigos/' + featured.id)}>Leia o artigo <span aria-hidden="true">→</span></a>
           </div>
         </article>
       )}
@@ -62,9 +63,9 @@ const formatDate = (date: Date) => date.toLocaleDateString('pt-BR', { day: '2-di
         {others.map((post) => (
           <article class="article-card" data-category={post.data.category}>
             <div class="article-meta"><span class="category-label">{post.data.category}</span><span class="meta-dot"></span><time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time></div>
-            <h3><a href={`/artigos/${post.id}`}>{post.data.title}</a></h3>
+            <h3><a href={withBase('/artigos/' + post.id)}>{post.data.title}</a></h3>
             <p>{post.data.summary}</p>
-            <a class="read-link" href={`/artigos/${post.id}`}>Continuar lendo <span aria-hidden="true">→</span></a>
+            <a class="read-link" href={withBase('/artigos/' + post.id)}>Continuar lendo <span aria-hidden="true">→</span></a>
           </article>
         ))}
         <p class="empty-state" hidden>Nenhum artigo nesta categoria por enquanto.</p>

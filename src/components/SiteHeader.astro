@@ -1,13 +1,21 @@
+---
+import { withBase } from '../utils/url';
+
+const pathname = Astro.url.pathname;
+const basePath = import.meta.env.BASE_URL;
+const isHome = pathname === '/' || pathname === basePath || pathname === basePath.slice(0, -1) || pathname === `${basePath}index.html`;
+const isAbout = pathname.endsWith('/sobre') || pathname.endsWith('/sobre/');
+---
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="/" aria-label="Entre Fatos — página inicial">
-      <img src="/entre-fatos-mark.svg" alt="" width="39" height="39" />
+    <a class="brand" href={withBase('/')} aria-label="Entre Fatos — página inicial">
+      <img src={withBase('/entre-fatos-mark.svg')} alt="" width="39" height="39" />
       <span class="brand-name">entre <span>fatos</span></span>
     </a>
     <nav class="main-nav" aria-label="Navegação principal">
-      <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Início</a>
-      <a href="/#artigos">Artigos</a>
-      <a href="/sobre" aria-current={Astro.url.pathname.startsWith('/sobre') ? 'page' : undefined}>Sobre</a>
+      <a href={withBase('/')} aria-current={isHome ? 'page' : undefined}>Início</a>
+      <a href={withBase('/#artigos')}>Artigos</a>
+      <a href={withBase('/sobre')} aria-current={isAbout ? 'page' : undefined}>Sobre</a>
     </nav>
     <span class="header-note">Ideias que aproximam</span>
   </div>
